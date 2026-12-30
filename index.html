@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מצפן פיננסי — תכנון פיננסי, מחשבונים וסימולטור השקעות</title>
+  <meta name="description" content="אתר אינטראקטיבי לתכנון פיננסי עצמי, אבחון פרופיל השקעות, מחשבוני ריבית דריבית, משכנתא, פרישה והשוואת אפיקי השקעה בישראל.">
+  <meta property="og:title" content="מצפן פיננסי — תכנון פיננסי, מחשבונים וסימולטור השקעות">
+  <meta property="og:description" content="דשבורד תקציב ובריאות פיננסית, יועץ השקעות אינטראקטיבי, סימולטור ריבית דריבית, מחשבון משכנתא ותמהילים, פנסיה ו-FIRE והשוואת אפיקי השקעה בישראל.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6 15.5 8.5" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">מצפן פיננסי</span>
+          <span class="brand-sub">תכנון פיננסי עצמי · מחשבונים · הכוונת השקעות (₪)</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="btn-load-demo">📊 טען דוגמת משפחה ישראלית</button>
+        <button type="button" class="btn" id="btn-print-plan">🖨️ הדפס / שמור תוכנית</button>
+        <button type="button" class="btn btn-ghost" id="btn-reset-all">↺ אפס</button>
+      </div>
+    </div>
+
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="main-nav" role="tablist" aria-label="מודולי תכנון פיננסי">
+        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" aria-controls="panel-dashboard" data-tab="dashboard">
+          <span class="tab-num">1</span>
+          <span>תקציב ובריאות פיננסית</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-advisor" data-tab="advisor">
+          <span class="tab-num">2</span>
+          <span>יועץ השקעות אינטראקטיבי</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-compound" data-tab="compound">
+          <span class="tab-num">3</span>
+          <span>סימולטור ריבית דריבית</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-mortgage" data-tab="mortgage">
+          <span class="tab-num">4</span>
+          <span>משכנתא ופירעון מוקדם</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-retirement" data-tab="retirement">
+          <span class="tab-num">5</span>
+          <span>פרישה ועצמאות כלכלית</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-vehicles" data-tab="vehicles">
+          <span class="tab-num">6</span>
+          <span>השוואת אפיקים בישראל</span>
+        </button>
+    </nav>
+  </div>
+
+  <!-- Executive Hero Strip -->
+  <section class="hero-banner" aria-label="פתיחה">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="hero-kicker">מותאם לשוק ההון, המיסוי והמציאות הישראלית · <span class="ltr-num">₪ / ILS</span></span>
+        <h1 class="hero-title">תכננו את הכסף שלכם בביטחון — מדשבורד תקציב ועד תמהיל השקעות ופרישה</h1>
+        <p class="hero-desc">בדקו את בריאות התקציב, אבחנו פרופיל סיכון אישי עם סולם עדיפויות מס ישראלי, והריצו סימולציות מדויקות לריבית דריבית, משכנתא, פנסיה ואפיקי חיסכון.</p>
+      </div>
+      <div class="hero-privacy">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <div><strong>פרטיות מלאה:</strong> כל הנתונים נשמרים מקומית בדפדפן שלכם בלבד ואינם נשלחים לשום שרת חיצוני.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+
+    <!-- ====================================================================
+         MODULE 1: BUDGET & FINANCIAL HEALTH DASHBOARD
+         ==================================================================== -->
+    <section id="panel-dashboard" class="module-panel is-active" role="tabpanel" aria-labelledby="tab-dashboard">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">דשבורד תקציב ובריאות פיננסית</h2>
+          <p class="module-subtitle">תמונת מצב חודשית מלאה: תזרים פנוי, שיעור חיסכון, קרן חירום, שווי נקי וכלל <span class="ltr-num">50/30/20</span></p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-demo-inline">📊 מלא דוגמת משפחה ישראלית</button>
+      </div>
+
+      <div class="kpi-grid" id="budget-kpis">
+        <div class="kpi-card kpi-highlight">
+          <span class="kpi-label">תזרים פנוי חודשי</span>
+          <span class="kpi-value" id="kpi-cashflow"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta" id="kpi-cashflow-meta">לאחר הוצאות והפקדות קבועות</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">שיעור חיסכון כולל</span>
+          <span class="kpi-value" id="kpi-savings-rate"><span class="ltr-num">0%</span></span>
+          <span class="kpi-meta">יעד מומלץ: <span class="ltr-num">20%+</span> מההכנסה נטו</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">כיסוי קרן חירום</span>
+          <span class="kpi-value" id="kpi-emergency"><span class="ltr-num">0</span> חודשים</span>
+          <span class="kpi-meta" id="kpi-emergency-meta">יעד: 6 חודשי הוצאות חיוניות</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">שווי נקי (Net Worth)</span>
+          <span class="kpi-value" id="kpi-networth"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta">סך נכסים בניכוי התחייבויות</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Budget Inputs -->
+        <div class="card">
+          <h3 class="card-title">הזנת נתוני משק הבית</h3>
+
+          <div class="field-group-title">הכנסות והפקדות</div>
+          <div class="input-grid-2">
+            <div class="field">
+              <label for="b-income">הכנסה חודשית נטו</label>
+              <div class="input-wrap">
+                <input type="number" id="b-income" min="0" step="500" value="24500">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-savings">הפקדות חודשיות לחיסכון/השקעה</label>
+              <div class="input-wrap">
+                <input type="number" id="b-savings" min="0" step="250" value="3200">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group-title">הוצאות קבועות חודשיות</div>
+          <div class="input-grid-2">
+            <div class="field">
+              <label for="b-housing">דיור (שכ״ד / משכנתא)</label>
+              <div class="input-wrap">
+                <input type="number" id="b-housing" min="0" step="250" value="6800">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-bills">חשבונות, ארנונה, תקשורת וביטוחים</label>
+              <div class="input-wrap">
+                <input type="number" id="b-bills" min="0" step="100" value="2400">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-education">חינוך, גנים וחוגים</label>
+              <div class="input-wrap">
+                <input type="number" id="b-education" min="0" step="100" value="2100">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-transport">תחבורה, דלק ורכב</label>
+              <div class="input-wrap">
+                <input type="number" id="b-transport" min="0" step="100" value="1800">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group-title">הוצאות משתנות והחזרי הלוואות</div>
+          <div class="input-grid-2">
+            <div class="field">
+              <label for="b-food">מזון וסופרמרקט</label>
+              <div class="input-wrap">
+                <input type="number" id="b-food" min="0" step="100" value="3400">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-leisure">פנאי, מסעדות וחופשות</label>
+              <div class="input-wrap">
+                <input type="number" id="b-leisure" min="0" step="100" value="1600">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-shopping">קניות, ביגוד ושונות</label>
+              <div class="input-wrap">
+                <input type="number" id="b-shopping" min="0" step="100" value="1200">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-debt">החזרי הלוואות / מינוס</label>
+              <div class="input-wrap">
+                <input type="number" id="b-debt" min="0" step="100" value="800">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group-title">מאזן אישי (נזילות, נכסים והתחייבויות)</div>
+          <div class="input-grid-2">
+            <div class="field">
+              <label for="b-emergency">יתרת מזומן / קרן חירום נזילה</label>
+              <div class="input-wrap">
+                <input type="number" id="b-emergency" min="0" step="2000" value="72000">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-assets">סך נכסים (דירה, חסכונות, השקעות)</label>
+              <div class="input-wrap">
+                <input type="number" id="b-assets" min="0" step="25000" value="2350000">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-liabilities">סך התחייבויות (משכנתא + הלוואות)</label>
+              <div class="input-wrap">
+                <input type="number" id="b-liabilities" min="0" step="25000" value="1120000">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Budget Visual Outputs -->
+        <div>
+          <div class="card">
+            <h3 class="card-title">
+              <span>ציון בריאות פיננסית</span>
+              <span class="badge badge-good" id="health-badge">מצוין</span>
+            </h3>
+            <div class="health-hero">
+              <div class="gauge-box" id="health-gauge"></div>
+              <div class="health-summary">
+                <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:8px;">
+                  הציון משקלל תזרים ושיעור חיסכון (<span class="ltr-num">30%</span>), קרן חירום (<span class="ltr-num">25%</span>), נטל חובות (<span class="ltr-num">20%</span>), איזון הוצאות הכרחיות (<span class="ltr-num">15%</span>) ושווי נקי (<span class="ltr-num">10%</span>).
+                </p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:0.84rem;color:var(--ink);">
+                  <span>סך הוצאות: <strong id="summary-total-exp"><span class="ltr-num">₪0</span></strong></span>
+                  <span>·</span>
+                  <span>יחס חוב להכנסה: <strong id="summary-dti"><span class="ltr-num">0%</span></strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="insight-list" id="budget-insights"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title"><span>השוואה לכלל <span class="ltr-num">50/30/20</span></span></h3>
+            <p class="card-subtitle">חלוקת ההכנסה נטו שלכם מול אמת המידה המומלצת (צרכים בסיסיים, איכות חיים וחיסכון לעתיד)</p>
+            <div class="chart-box" id="chart-503020"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 2: INTERACTIVE INVESTMENT & FINANCIAL ADVISOR
+         ==================================================================== -->
+    <section id="panel-advisor" class="module-panel" role="tabpanel" aria-labelledby="tab-advisor">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">יועץ השקעות ופיננסים אינטראקטיבי</h2>
+          <p class="module-subtitle">ענו על 6 שאלות קצרות וקבלו פרופיל סיכון, הקצאת נכסים מומלצת וסולם עדיפויות מס ישראלי מותאם אישית</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 6-Question Diagnostic -->
+        <div class="card" id="advisor-quiz">
+          <h3 class="card-title"><span>אבחון פרופיל פיננסי (<span class="ltr-num">6</span> שאלות)</span></h3>
+
+          <div class="quiz-q" data-q="goal">
+            <div class="quiz-q-title">1. מהי מטרת ההשקעה העיקרית של הכסף?</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="preserve">שמירה על ערך הכסף ונזילות</button>
+              <button type="button" class="quiz-opt" data-val="mid_goal">רכישת דירה או מטרה ב-<span class="ltr-num">3–5</span> שנים</button>
+              <button type="button" class="quiz-opt is-selected" data-val="growth">צמיחת הון ל-<span class="ltr-num">10+</span> שנים</button>
+              <button type="button" class="quiz-opt" data-val="passive">הכנסה פסיבית ופרישה</button>
+            </div>
+          </div>
+
+          <div class="quiz-q" data-q="horizon">
+            <div class="quiz-q-title">2. מהו אופק הזמן שבו לא תזדקקו לכסף?</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="under2">עד שנתיים</button>
+              <button type="button" class="quiz-opt" data-val="2to5"><span class="ltr-num">2–5</span> שנים</button>
+              <button type="button" class="quiz-opt" data-val="5to10"><span class="ltr-num">5–10</span> שנים</button>
+              <button type="button" class="quiz-opt is-selected" data-val="over10">מעל <span class="ltr-num">10</span> שנים</button>
+            </div>
+          </div>
+
+          <div class="quiz-q" data-q="emergency">
+            <div class="quiz-q-title">3. מהו מצב קרן החירום שלכם כיום?</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="none">אין עדיין קרן חירום</button>
+              <button type="button" class="quiz-opt is-selected" data-val="partial">חלקית (1–3 חודשים)</button>
+              <button type="button" class="quiz-opt" data-val="full">מלאה (3–6 חודשים ומעלה)</button>
+            </div>
+          </div>
+
+          <div class="quiz-q" data-q="drawdown">
+            <div class="quiz-q-title">4. אם התיק יירד זמנית ב-<span class="ltr-num">20%</span> בתוך חודשיים, מה תעשו?</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="sell">אמכור מיד כדי לעצור הפסדים</button>
+              <button type="button" class="quiz-opt" data-val="reduce">אדאג ואקטין חשיפה</button>
+              <button type="button" class="quiz-opt is-selected" data-val="wait">אמתין בסבלנות להתאוששות</button>
+              <button type="button" class="quiz-opt" data-val="buy_more">אנצל את הירידה לקנות עוד</button>
+            </div>
+          </div>
+
+          <div class="quiz-q" data-q="highDebt">
+            <div class="quiz-q-title">5. האם יש לכם מינוס קבוע או הלוואות בריבית גבוהה (מעל <span class="ltr-num">6%</span>)?</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="yes">כן — יש חובות יקרים</button>
+              <button type="button" class="quiz-opt is-selected" data-val="no">לא — אין חובות יקרים</button>
+            </div>
+          </div>
+
+          <div class="quiz-q" data-q="halacha">
+            <div class="quiz-q-title">6. העדפה למסלולי הלכה וכשרות בשוק ההון?</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-val="yes">כן — הדגש מסלולי הלכה מאושרים</button>
+              <button type="button" class="quiz-opt is-selected" data-val="regular">מסלול רגיל</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personalized Investment Plan -->
+        <div>
+          <div class="card">
+            <h3 class="card-title">
+              <span>פרופיל הסיכון המומלץ שלכם</span>
+              <span class="badge badge-mid" id="adv-badge">סיכון בינוני-גבוה</span>
+            </h3>
+            <div style="margin-bottom:14px;">
+              <div style="font-family:var(--font-heading);font-size:1.35rem;font-weight:800;color:var(--primary-deep);" id="adv-profile-name">צמיחה</div>
+              <div style="font-size:0.88rem;color:var(--ink-secondary);margin-top:4px;">
+                טווח תשואה שנתית נומינלית ארוכת טווח משוערת: <strong style="color:var(--primary);" id="adv-return-range"><span class="ltr-num">6.8% – 8.5%</span></strong>
+              </div>
+              <p style="font-size:0.85rem;color:var(--ink-muted);margin-top:6px;" id="adv-volatility-note"></p>
+            </div>
+
+            <div class="donut-wrap">
+              <div class="donut-svg-box" id="adv-donut"></div>
+              <div class="donut-legend" id="adv-legend"></div>
+            </div>
+
+            <div id="adv-halacha-container"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">סולם עדיפויות מס ופעולה חכם בישראל</h3>
+            <p class="card-subtitle">מסודר אוטומטית לפי התשובות שלכם — מהצעד הדחוף ביותר להשקעה יעילת מס</p>
+            <div class="ladder" id="adv-ladder"></div>
+
+            <div class="disclaimer-box">
+              <strong>גילוי נאות:</strong> המידע, המחשבונים והסימולטורים באתר מיועדים ללמידה, תכנון עצמי והדמיה בלבד ואינם מהווים ייעוץ השקעות, ייעוץ פנסיוני או ייעוץ מס אישי המותאם לנתוניו של כל אדם על-פי חוק.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 3: COMPOUND INTEREST SIMULATOR
+         ==================================================================== -->
+    <section id="panel-compound" class="module-panel" role="tabpanel" aria-labelledby="tab-compound">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">סימולטור ריבית דריבית והשקעה חודשית</h2>
+          <p class="module-subtitle">חישוב מדויק הכולל אינפלציה, השפעת דמי ניהול והשוואה בין פטור ממס, <span class="ltr-num">25%</span> מס ריאלי ו-<span class="ltr-num">15%</span> מס נומינלי</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">שווי נומינלי ברוטו (לפני מס)</span>
+          <span class="kpi-value" id="cmp-gross"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta" id="cmp-principal-meta">סך הפקדות: <span class="ltr-num">₪0</span></span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">מס רווחי הון משוער</span>
+          <span class="kpi-value tone-warn" id="cmp-tax"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta" id="cmp-tax-meta">שיעור מס אפקטיבי מהרווח</span>
+        </div>
+        <div class="kpi-card kpi-highlight">
+          <span class="kpi-label">שווי נטו לאחר מס</span>
+          <span class="kpi-value" id="cmp-net"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta" id="cmp-fee-meta">אובדן מדמי ניהול: <span class="ltr-num">₪0</span></span>
+        </div>
+        <div class="kpi-card kpi-emerald">
+          <span class="kpi-label">כוח קנייה ריאלי (בערכי היום)</span>
+          <span class="kpi-value tone-good" id="cmp-real"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta">בניכוי אינפלציה לאורך התקופה</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">פרמטרי ההשקעה</h3>
+
+          <div class="field">
+            <label for="c-initial">סכום התחלתי <span class="field-val-pill" id="c-initial-lbl"><span class="ltr-num">₪50,000</span></span></label>
+            <input type="range" id="c-initial" min="0" max="1000000" step="5000" value="50000">
+            <div class="range-bounds"><span class="ltr-num">₪0</span><span class="ltr-num">₪1,000,000</span></div>
+          </div>
+
+          <div class="field">
+            <label for="c-monthly">הפקדה חודשית קבועה <span class="field-val-pill" id="c-monthly-lbl"><span class="ltr-num">₪2,000</span></span></label>
+            <input type="range" id="c-monthly" min="0" max="20000" step="250" value="2000">
+            <div class="range-bounds"><span class="ltr-num">₪0</span><span class="ltr-num">₪20,000</span></div>
+          </div>
+
+          <div class="field">
+            <label for="c-return">תשואה שנתית ברוטו <span class="field-val-pill" id="c-return-lbl"><span class="ltr-num">7.5%</span></span></label>
+            <input type="range" id="c-return" min="1" max="12" step="0.25" value="7.5">
+            <div class="range-bounds"><span class="ltr-num">1%</span><span class="ltr-num">12%</span></div>
+          </div>
+
+          <div class="field">
+            <label for="c-years">אופק השקעה (שנים) <span class="field-val-pill" id="c-years-lbl"><span class="ltr-num">15</span> שנים</span></label>
+            <input type="range" id="c-years" min="1" max="40" step="1" value="15">
+            <div class="range-bounds"><span class="ltr-num">1</span><span class="ltr-num">40</span></div>
+          </div>
+
+          <div class="input-grid-2">
+            <div class="field">
+              <label for="c-inflation">אינפלציה שנתית <span class="field-val-pill" id="c-inflation-lbl"><span class="ltr-num">2.5%</span></span></label>
+              <input type="range" id="c-inflation" min="0" max="5" step="0.25" value="2.5">
+            </div>
+            <div class="field">
+              <label for="c-fee">דמי ניהול שנתיים <span class="field-val-pill" id="c-fee-lbl"><span class="ltr-num">0.35%</span></span></label>
+              <input type="range" id="c-fee" min="0" max="1.5" step="0.05" value="0.35">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:10px;">
+            <label>מסלול מיסוי ישראלי</label>
+            <div class="segmented" id="c-tax-seg">
+              <button type="button" class="seg-btn" data-tax="exempt">פטור ממס (השתלמות)</button>
+              <button type="button" class="seg-btn is-active" data-tax="real25"><span class="ltr-num">25%</span> ריאלי</button>
+              <button type="button" class="seg-btn" data-tax="nominal15"><span class="ltr-num">15%</span> נומינלי</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">מסלול הצמיחה לאורך השנים</h3>
+          <p class="card-subtitle">קרן שהופקדה מול רווח מצטבר והפער המצטבר מדמי ניהול</p>
+          <div class="chart-box" id="chart-compound"></div>
+          <div class="chart-legend">
+            <span class="chart-legend-item"><span class="dot" style="background:#0B3B3C"></span> קרן שהופקדה</span>
+            <span class="chart-legend-item"><span class="dot" style="background:#14B8A6"></span> רווח נקי (לפני מס)</span>
+            <span class="chart-legend-item"><span class="dot" style="background:#D97706"></span> קו שווי ללא דמי ניהול</span>
+            <span class="chart-legend-item"><span class="dot" style="background:#64748B"></span> כוח קנייה ריאלי</span>
+          </div>
+          <div class="insight-item tone-info" style="margin-top:14px;" id="cmp-takeaway"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 4: MORTGAGE, 3-TRACK MIX & EARLY PREPAYMENT SIMULATOR
+         ==================================================================== -->
+    <section id="panel-mortgage" class="module-panel" role="tabpanel" aria-labelledby="tab-mortgage">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">מחשבון משכנתא, תמהילים ופירעון מוקדם</h2>
+          <p class="module-subtitle">חישוב שפיצר מדויק — במסלול יחיד או בתמהיל ישראלי של 3 מסלולים (<span class="ltr-num">קל״צ · פריים · צמוד מדד</span>) + סימולטור קיצור</p>
+        </div>
+        <div class="segmented" id="m-mode-seg" style="width:270px;">
+          <button type="button" class="seg-btn is-active" data-mode="mix">תמהיל 3 מסלולים</button>
+          <button type="button" class="seg-btn" data-mode="simple">מסלול פשוט</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-highlight">
+          <span class="kpi-label">החזר חודשי ראשון</span>
+          <span class="kpi-value" id="m-first-pmt"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta" id="m-total-loan-meta">סך הלוואה: <span class="ltr-num">₪0</span></span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">החזר חודשי משוער בשיא</span>
+          <span class="kpi-value tone-warn" id="m-peak-pmt"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta">כולל השפעת הצמדה למדד</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">סך ריבית והצמדה</span>
+          <span class="kpi-value" id="m-total-int"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta" id="m-total-paid-meta">סך החזר כולל: <span class="ltr-num">₪0</span></span>
+        </div>
+        <div class="kpi-card kpi-gold">
+          <span class="kpi-label">עלות לכל <span class="ltr-num">₪1</span> הלוואה</span>
+          <span class="kpi-value" id="m-per-shekel"><span class="ltr-num">₪1.00</span></span>
+          <span class="kpi-meta">סך התשלומים חלקי הקרן</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Mortgage Inputs -->
+        <div class="card">
+          <h3 class="card-title">הרכב המשכנתא</h3>
+
+          <!-- Simple Mode -->
+          <div id="m-simple-box" style="display:none;">
+            <div class="field">
+              <label for="m-simple-amount">סכום המשכנתא</label>
+              <div class="input-wrap">
+                <input type="number" id="m-simple-amount" min="50000" step="25000" value="1200000">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="input-grid-2">
+              <div class="field">
+                <label for="m-simple-years">תקופה (שנים)</label>
+                <div class="input-wrap">
+                  <input type="number" id="m-simple-years" min="1" max="35" step="1" value="25">
+                  <span class="input-unit">ש׳</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="m-simple-rate">ריבית שנתית (%)</label>
+                <div class="input-wrap">
+                  <input type="number" id="m-simple-rate" min="0" max="15" step="0.1" value="4.9">
+                  <span class="input-unit">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Track Mix Mode -->
+          <div id="m-mix-box">
+            <div class="track-card">
+              <div class="track-head">
+                <span class="track-name">1. קל״צ (קבועה לא צמודה)</span>
+                <span class="badge badge-good" id="t1-share"><span class="ltr-num">40%</span></span>
+              </div>
+              <div class="track-grid-3">
+                <div class="field">
+                  <label for="t1-amt">סכום (₪)</label>
+                  <div class="input-wrap"><input type="number" id="t1-amt" min="0" step="25000" value="480000"><span class="input-unit">₪</span></div>
+                </div>
+                <div class="field">
+                  <label for="t1-yrs">שנים</label>
+                  <div class="input-wrap"><input type="number" id="t1-yrs" min="1" max="30" value="20"><span class="input-unit">ש׳</span></div>
+                </div>
+                <div class="field">
+                  <label for="t1-rate">ריבית</label>
+                  <div class="input-wrap"><input type="number" id="t1-rate" min="0" max="15" step="0.1" value="4.8"><span class="input-unit">%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="track-card">
+              <div class="track-head">
+                <span class="track-name">2. פריים (משתנה לא צמודה)</span>
+                <span class="badge badge-mid" id="t2-share"><span class="ltr-num">35%</span></span>
+              </div>
+              <div class="track-grid-3">
+                <div class="field">
+                  <label for="t2-amt">סכום (₪)</label>
+                  <div class="input-wrap"><input type="number" id="t2-amt" min="0" step="25000" value="420000"><span class="input-unit">₪</span></div>
+                </div>
+                <div class="field">
+                  <label for="t2-yrs">שנים</label>
+                  <div class="input-wrap"><input type="number" id="t2-yrs" min="1" max="30" value="25"><span class="input-unit">ש׳</span></div>
+                </div>
+                <div class="field">
+                  <label for="t2-rate">ריבית</label>
+                  <div class="input-wrap"><input type="number" id="t2-rate" min="0" max="15" step="0.1" value="5.5"><span class="input-unit">%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="track-card">
+              <div class="track-head">
+                <span class="track-name">3. קבועה / משתנה צמודת מדד</span>
+                <span class="badge badge-warn" id="t3-share"><span class="ltr-num">25%</span></span>
+              </div>
+              <div class="track-grid-3">
+                <div class="field">
+                  <label for="t3-amt">סכום (₪)</label>
+                  <div class="input-wrap"><input type="number" id="t3-amt" min="0" step="25000" value="300000"><span class="input-unit">₪</span></div>
+                </div>
+                <div class="field">
+                  <label for="t3-yrs">שנים</label>
+                  <div class="input-wrap"><input type="number" id="t3-yrs" min="1" max="30" value="25"><span class="input-unit">ש׳</span></div>
+                </div>
+                <div class="field">
+                  <label for="t3-rate">ריבית בסיס</label>
+                  <div class="input-wrap"><input type="number" id="t3-rate" min="0" max="15" step="0.1" value="3.2"><span class="input-unit">%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:8px;">
+              <label for="m-cpi">הנחת מדד (אינפלציה שנתית למסלול הצמוד) <span class="field-val-pill" id="m-cpi-lbl"><span class="ltr-num">2.5%</span></span></label>
+              <input type="range" id="m-cpi" min="0" max="5" step="0.25" value="2.5">
+            </div>
+          </div>
+
+          <div class="field-group-title">סימולטור קיצור משכנתא / פירעון מוקדם</div>
+          <div class="input-grid-2">
+            <div class="field">
+              <label for="m-extra-mo">תוספת חודשית לקרן</label>
+              <div class="input-wrap">
+                <input type="number" id="m-extra-mo" min="0" step="100" value="600">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="m-lump-amt">פירעון חד-פעמי (למשל קרן השתלמות)</label>
+              <div class="input-wrap">
+                <input type="number" id="m-lump-amt" min="0" step="10000" value="80000">
+                <span class="input-unit">₪</span>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="m-lump-yr">בשנת המשכנתא <span class="field-val-pill" id="m-lump-yr-lbl">שנה <span class="ltr-num">6</span></span></label>
+            <input type="range" id="m-lump-yr" min="1" max="20" step="1" value="6">
+          </div>
+        </div>
+
+        <!-- Mortgage Chart & Prepayment Savings -->
+        <div class="card">
+          <h3 class="card-title">יתרת קרן המשכנתא לאורך השנים</h3>
+          <p class="card-subtitle">השוואה בין לוח הסילוקין המקורי לבין המסלול המקוצר עם פירעון מוקדם (המופנה קודם למסלול היקר ביותר)</p>
+          <div class="chart-box" id="chart-mortgage"></div>
+          <div class="chart-legend">
+            <span class="chart-legend-item"><span class="dot" style="background:#94A3B8"></span> לוח מקורי</span>
+            <span class="chart-legend-item"><span class="dot" style="background:#0F766E"></span> לוח מקוצר (עם פירעון מוקדם)</span>
+          </div>
+
+          <div class="prepay-banner" id="m-prepay-banner">
+            <div>
+              <div style="font-size:0.84rem;color:var(--ink-secondary);">חיסכון משוער מהפירעון המוקדם:</div>
+              <strong id="m-saved-text">נחסכו 0 שנים ו-₪0 בריבית</strong>
+            </div>
+            <span class="badge badge-good" id="m-saved-badge">חיסכון מיידי</span>
+          </div>
+
+          <div id="m-tracks-table" style="margin-top:16px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 5: RETIREMENT & FIRE SIMULATOR
+         ==================================================================== -->
+    <section id="panel-retirement" class="module-panel" role="tabpanel" aria-labelledby="tab-retirement">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">סימולטור פרישה ועצמאות כלכלית (<span class="ltr-num">FIRE</span> + פנסיה ישראלית)</h2>
+          <p class="module-subtitle">בדיקת פער הפרישה לפי מקדם המרה פנסיוני ושיעור משיכה שנתי בטוח — בערכים ריאליים (בכוח קנייה של היום)</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">הון נדרש לעצמאות כלכלית</span>
+          <span class="kpi-value" id="r-req-capital"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta" id="r-req-meta">לפי כלל משיכה שנתי</span>
+        </div>
+        <div class="kpi-card kpi-highlight">
+          <span class="kpi-label">הון צפוי בגיל היעד</span>
+          <span class="kpi-value" id="r-proj-capital"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta" id="r-progress-meta">0% מיעד העצמאות</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">קצבה חודשית משוערת (פנסיה)</span>
+          <span class="kpi-value" id="r-est-pension"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta" id="r-swr-meta">לפי מקדם המרה / כלל משיכה</span>
+        </div>
+        <div class="kpi-card" id="r-gap-card">
+          <span class="kpi-label">עודף / פער חודשי צפוי</span>
+          <span class="kpi-value" id="r-gap-val"><span class="ltr-num">₪0</span></span>
+          <span class="kpi-meta" id="r-gap-meta">מול ההוצאה החודשית הרצויה</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">נתוני פרישה וחיסכון ארוך טווח</h3>
+          <div class="input-grid-2">
+            <div class="field">
+              <label for="r-age">גיל נוכחי</label>
+              <div class="input-wrap"><input type="number" id="r-age" min="18" max="70" value="38"><span class="input-unit">ש׳</span></div>
+            </div>
+            <div class="field">
+              <label for="r-target-age">גיל פרישה / יעד</label>
+              <div class="input-wrap"><input type="number" id="r-target-age" min="30" max="80" value="65"><span class="input-unit">ש׳</span></div>
+            </div>
+          </div>
+
+          <div class="input-grid-2">
+            <div class="field">
+              <label for="r-existing">צבירה קיימת (פנסיה + חסכונות)</label>
+              <div class="input-wrap"><input type="number" id="r-existing" min="0" step="25000" value="480000"><span class="input-unit">₪</span></div>
+            </div>
+            <div class="field">
+              <label for="r-monthly">הפקדה חודשית כוללת (כולל מעסיק)</label>
+              <div class="input-wrap"><input type="number" id="r-monthly" min="0" step="250" value="4800"><span class="input-unit">₪</span></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="r-spending">הוצאה חודשית רצויה בפרישה (בערכי היום) <span class="field-val-pill" id="r-spending-lbl"><span class="ltr-num">₪15,000</span></span></label>
+            <input type="range" id="r-spending" min="5000" max="40000" step="500" value="15000">
+            <div class="range-bounds"><span class="ltr-num">₪5,000</span><span class="ltr-num">₪40,000</span></div>
+          </div>
+
+          <div class="input-grid-2">
+            <div class="field">
+              <label for="r-return">תשואה ריאלית שנתית <span class="field-val-pill" id="r-return-lbl"><span class="ltr-num">4.5%</span></span></label>
+              <input type="range" id="r-return" min="1" max="8" step="0.25" value="4.5">
+            </div>
+            <div class="field">
+              <label for="r-swr"><span>שיעור משיכה שנתי (<span class="ltr-num">FIRE</span>)</span> <span class="field-val-pill" id="r-swr-lbl"><span class="ltr-num">3.8%</span></span></label>
+              <input type="range" id="r-swr" min="3" max="4.5" step="0.1" value="3.8">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="r-factor">מקדם המרה פנסיוני משוער <span class="field-val-pill" id="r-factor-lbl"><span class="ltr-num">200</span></span></label>
+            <input type="range" id="r-factor" min="180" max="240" step="5" value="200">
+            <div class="range-bounds"><span class="ltr-num">180</span><span class="ltr-num">240</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">מסלול הצבירה מול קו היעד</h3>
+          <p class="card-subtitle">צבירה ריאלית צפויה לפי גיל לעומת ההון הנדרש לעצמאות כלכלית</p>
+          <div class="chart-box" id="chart-retirement"></div>
+          <div class="chart-legend">
+            <span class="chart-legend-item"><span class="dot" style="background:#0F766E"></span> צבירה צפויה (ריאלית)</span>
+            <span class="chart-legend-item"><span class="dot" style="background:#D97706"></span> קו יעד לעצמאות כלכלית</span>
+          </div>
+          <div class="insight-item tone-info" style="margin-top:14px;" id="r-insight"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 6: ISRAELI INVESTMENT VEHICLES COMPARISON
+         ==================================================================== -->
+    <section id="panel-vehicles" class="module-panel" role="tabpanel" aria-labelledby="tab-vehicles">
+      <div class="module-header">
+        <div>
+          <h2 class="module-title">השוואת אפיקי השקעה וחיסכון בישראל</h2>
+          <p class="module-subtitle">השוואה חיה נטו (אחרי דמי ניהול ומס ישראלי אמיתי) בין פיקדון בנקאי, קרן כספית, גמל להשקעה וקרן השתלמות</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-grid" style="margin-bottom:0;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="v-initial">סכום התחלתי <span class="field-val-pill" id="v-initial-lbl"><span class="ltr-num">₪50,000</span></span></label>
+            <input type="range" id="v-initial" min="0" max="500000" step="5000" value="50000">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="v-monthly">הפקדה חודשית <span class="field-val-pill" id="v-monthly-lbl"><span class="ltr-num">₪1,500</span></span></label>
+            <input type="range" id="v-monthly" min="0" max="10000" step="250" value="1500">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="v-years">אופק השקעה <span class="field-val-pill" id="v-years-lbl"><span class="ltr-num">10</span> שנים</span></label>
+            <input type="range" id="v-years" min="1" max="30" step="1" value="10">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="v-inflation">אינפלציה שנתית <span class="field-val-pill" id="v-inflation-lbl"><span class="ltr-num">2.5%</span></span></label>
+            <input type="range" id="v-inflation" min="0" max="5" step="0.25" value="2.5">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">השוואת שווי סופי נטו אחרי מס ודמי ניהול</h3>
+        <p class="card-subtitle">שימו לב כיצד מיסוי ריאלי (קרן כספית) ופטור ממס (קרן השתלמות) משנים דרמטית את הסכום שנשאר ביד</p>
+        <div class="chart-box" id="chart-vehicles"></div>
+        <div class="insight-item tone-good" style="margin-top:12px;" id="v-etf-note"></div>
+      </div>
+
+      <div class="vehicles-grid" id="vehicles-cards"></div>
+    </section>
+
+  </main>
+
+  <!-- Printable Executive Financial Plan -->
+  <div id="print-summary" aria-hidden="true"></div>
+
+  <!-- Footer & Regulatory Disclaimer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <span class="footer-brand">מצפן פיננסי — כלי לתכנון פיננסי עצמי בישראל</span>
+        <span class="footer-note">כל החישובים פועלים מקומית בדפדפן · ללא שליחת נתונים אישיים</span>
+      </div>
+      <div class="disclaimer-box" style="margin-top:4px;">
+        המידע, המחשבונים והסימולטורים באתר מיועדים ללמידה, תכנון עצמי והדמיה בלבד ואינם מהווים ייעוץ השקעות, ייעוץ פנסיוני או ייעוץ מס אישי המותאם לנתוניו של כל אדם על-פי חוק. שיעורי התשואה, הריבית והאינפלציה הם הנחות עבודה לצורך סימולציה בלבד ואינם מבטיחים תשואה עתידית.
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./finance-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
